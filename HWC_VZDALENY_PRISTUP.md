@@ -2,6 +2,14 @@
 
 Výchozí stav projektu k 30. 11. 2026. Cílem je otevřít z telefonu mimo domov stávající web obou ESP32 přes soukromou VPN a dál používat jejich místní adresy a přihlášení.
 
+## Zvolená cesta pro domácí síť
+
+Podmínky potvrzené uživatelem. Administrace Archeru AX12 je dostupná a domácí přípojka nemá veřejnou IP. Pro první nasazení proto použij [Tailscale na domácí bráně](#varianta-b--tailscale-na-domácí-bráně). Potřebuješ stále zapnuté zařízení doma, které se dostane k webu ESP32. Zkouška může začít jednou deskou, druhou lze přidat později.
+
+V Archeru otevři **Advanced → Network → DHCP Server → Address Reservation → Add**. Pokud je v okně tlačítko **View Connected Devices**, vyber přímo ESP32 ze seznamu. Rezervuj její současnou použitelnou adresu. U desky na kabelu vyber připojení W5500, u desky na Wi-Fi její Wi-Fi připojení. Po obnovení tohoto připojení ověř adresu a místní web. Pokud DHCP poskytuje jiný router, rezervaci nastav na něm.
+
+[Návod k rezervaci adres na TP-Linku](https://www.tp-link.com/us/support/faq/182/)
+
 ## Výchozí sestava
 
 | Položka | Soubor |
@@ -29,7 +37,7 @@ Pro Archer AX12(EU) V1 je server WireGuard dostupný od firmwaru 1.1.28 Build 20
 
 Použij stále zapnuté Raspberry Pi nebo jiný podporovaný Linux připojený ke stejné domácí síti. Brána musí otevřít místní web obou ESP32. Tailscale funguje i v běžné síti za CGNAT a standardně se obejde bez příchozího přesměrování portu. Pro Arduino a pomocníka může dál sloužit Windows 7.
 
-1. Přihlas domácí bránu a telefon do vlastní sítě Tailscale. Na Linuxu podle návodu zapni směrování IPv4. Ohlásit stačí dvě konkrétní adresy `/32`, po jedné pro každou ESP32. Doplň jejich skutečné místní adresy. Po přihlášení brány můžeš použít příkaz v následujícím příkladu.
+1. Přihlas domácí bránu a telefon do vlastní sítě Tailscale. Na Linuxu podle návodu zapni směrování IPv4. Ohlas jen adresy ESP32 jako jednotlivé trasy `/32`. Pokud zkoušíš jen jednu jednotku, použij jednu trasu. Doplň jejich skutečné místní adresy. Po přihlášení brány můžeš použít příkaz v následujícím příkladu.
 2. Schval obě trasy v administraci Tailscale. Přístupové pravidlo pro obě adresy nastav svému účtu na `tcp:80`. V existující síti přitom zkontroluj širší pravidla, která by tyto adresy už zpřístupňovala. Po změně místní IP uprav i příslušnou trasu.
 3. Na telefonu vypni Wi‑Fi, připoj Tailscale a otevři stejnou místní adresu každé ESP32 jako doma. Pro běžný přístup přes domácí síť VPN na telefonu vypni nebo nech odpojenou.
 
@@ -48,4 +56,4 @@ sudo tailscale set --advertise-routes=192.168.1.20/32,192.168.1.21/32
 - Při vypnuté VPN na telefonu doma zůstává místní web dostupný. Ochrany čerpadel pracují místně i bez přístupu z internetu.
 - Na GitHub patří výchozí soubory projektu. Hesla a privátní profily VPN zůstanou u uživatele.
 
-Stav vydání. Výchozí REV112 je připravená, místní web ESP32 #1 už byl vyzkoušený. Zapnutí VPN a ověření obou jednotek přes mobilní data čeká na přístup do domácí sítě.
+Stav vydání. Výchozí REV112 je připravená, místní web ESP32 #1 už byl vyzkoušený. Zapnutí Tailscale a ověření přes mobilní data čeká na domácí zařízení pro roli brány.
